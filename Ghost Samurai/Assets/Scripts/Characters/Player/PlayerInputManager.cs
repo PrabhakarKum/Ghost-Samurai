@@ -7,6 +7,8 @@ using UnityEngine.Serialization;
 public class PlayerInputManager : MonoBehaviour
 {
     public static PlayerInputManager _instance;
+    private static readonly int IsMoving = Animator.StringToHash("isMoving");
+    
     private PlayerControl _playerControl;
     public PlayerManager _playerManager;
     
@@ -50,8 +52,9 @@ public class PlayerInputManager : MonoBehaviour
     [SerializeField] private bool mouse1Input = false;
     [SerializeField] private bool mouse2Input = false;
     
-    
-
+    private float lastMoveAmount;
+    private float isMovingBufferTime = 0.1f; // 100 ms
+    private float bufferTimer;
     
     public void Awake()
     {
@@ -163,17 +166,31 @@ public class PlayerInputManager : MonoBehaviour
 
         if (_playerManager == null)
             return;
+        
         //why do we pass 0 on the horizontal? because we  only non-strafing movement
         //we use horizontal when we are strafing
 
-        if (moveAmount != 0)
+        // if (moveAmount != 0)
+        // {
+        //     _playerManager.animator.SetBool("isMoving", true);
+        //     
+        // }
+        // else
+        // {
+        //     _playerManager.animator.SetBool("isMoving", false);
+        // }
+        
+        
+        if (moveAmount > 0)
         {
-            _playerManager.animator.SetBool("isMoving", true);
-            
+            bufferTimer = isMovingBufferTime; // reset buffer
+            _playerManager.animator.SetBool(IsMoving, true);
         }
         else
         {
-            _playerManager.animator.SetBool("isMoving", false);
+            bufferTimer -= Time.deltaTime;
+            if (bufferTimer <= 0f)
+                _playerManager.animator.SetBool(IsMoving, false);
         }
         
         // IF WE ARE NOT LOCKED ON PASS MOVE AMOUNT
@@ -256,6 +273,7 @@ public class PlayerInputManager : MonoBehaviour
         if (mouse2Input)
         {
             mouse2Input = false;
+            
             _playerManager.SetCharacterActionHand(true);
             _playerManager.PerformWeaponBasedAction(_playerManager._playerInventoryManager.currentRightHandWeapon.mouse_2_Action.actionID, _playerManager._playerInventoryManager.currentRightHandWeapon.itemID);
         }

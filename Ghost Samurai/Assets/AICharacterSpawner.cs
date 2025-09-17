@@ -6,8 +6,8 @@ using UnityEngine;
 public class AICharacterSpawner : MonoBehaviour
 {
     [Header("Character")]
-    [SerializeField] GameObject characterGameObject;
-    [SerializeField] GameObject instantiatedGameObject;
+    [SerializeField] private GameObject characterGameObject;
+    private GameObject _instantiatedGameObject;
 
     private void Awake()
     {
@@ -24,10 +24,9 @@ public class AICharacterSpawner : MonoBehaviour
     {
         if (characterGameObject != null)
         {
-            
-            instantiatedGameObject = Instantiate(characterGameObject);
-            instantiatedGameObject.transform.position = transform.position;
-            instantiatedGameObject.transform.rotation = transform.rotation;
+            _instantiatedGameObject = Instantiate(characterGameObject);
+            _instantiatedGameObject.transform.position = transform.position;
+            _instantiatedGameObject.transform.rotation = transform.rotation;
         }
     }
 }

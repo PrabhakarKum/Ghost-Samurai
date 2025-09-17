@@ -28,6 +28,7 @@ MonoBehaviour:
   light_Attack_01_Modifier: 1.1
   light_Attack_02_Modifier: 1.5
   heavy_Attack_01_Modifier: 2
+  riposte_Attack_01_Modifier: 3.3
   baseStaminaCost: 20
   lightAttackStaminaCostMultiplier: 0.8
   heavyAttackStaminaCostMultiplier: 0.8
@@ -39,7 +40,7 @@ MonoBehaviour:
   stability: 50
   mouse_1_Action: {fileID: 11400000, guid: fb6876b91a8903f45bec1804c0860145, type: 2}
   hold_Mouse_1_Action: {fileID: 11400000, guid: 90bd582d72e4adc47afeb01cd261e120, type: 2}
-  mouse_2_Action: {fileID: 0}
+  mouse_2_Action: {fileID: 11400000, guid: 31db0c8b55480a74584dc561cb9fb0ce, type: 2}
   whooshesSFX:
   - {fileID: 8300000, guid: 386a55b72e8483243a999dc3b226373e, type: 3}
   - {fileID: 8300000, guid: 01bd6e06d32f2314a8db4663c73fc7d3, type: 3}

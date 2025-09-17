@@ -17,24 +17,22 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
     private Vector3 targetRotationDirection;
     
     [Header("Movement Settings")]
-    [SerializeField] float walkingSpeed = 2f;
-    [SerializeField] float runningSpeed = 5f;
-    [SerializeField] float sprintingSpeed = 10f;
-    [SerializeField] float rotationSpeed = 15f;
-    [SerializeField] float sprintingStaminaCost = 2f;
+    [SerializeField] private float walkingSpeed = 2f;
+    [SerializeField] private float runningSpeed = 5f;
+    [SerializeField] private float sprintingSpeed = 10f;
+    [SerializeField] private float rotationSpeed = 15f;
+    [SerializeField] private float sprintingStaminaCost = 2f;
 
     [Header("Dodge Settings")]
     private Vector3 rollDirection;
-    [SerializeField] float dodgingStaminaCost = 5f;
+    [SerializeField] private float dodgingStaminaCost = 5f;
     
     [Header("Jump Settings")]
-    [SerializeField] float jumpForwardSpeed = 5f;
-    [SerializeField] float freeFallSpeed = 2f;
-    [SerializeField] float jumpHeight = 2f;
-    [SerializeField] float jumpStaminaCost = 15f;
+    [SerializeField] private float jumpForwardSpeed = 5f;
+    [SerializeField] private float freeFallSpeed = 2f;
+    [SerializeField] private float jumpHeight = 2f;
+    [SerializeField] private float jumpStaminaCost = 15f;
     private Vector3 jumpDirection;
-    
-    
 
     protected override void Awake()
     {
@@ -48,14 +46,16 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
         HandleAllMovement();
         
     }
-    public void HandleAllMovement()
+
+    private void HandleAllMovement()
     {
         HandleGroundedMovement();
         HandleRotation();
         HandleJumpingMovement();
         HandleFreeFallMovement();
     }
-    public void GetHorizontalAndVerticalInputs()
+
+    private void GetHorizontalAndVerticalInputs()
     {
         verticalMovement = PlayerInputManager._instance.verticalInput;
         horizontalMovement = PlayerInputManager._instance.horizontalInput;
@@ -72,34 +72,31 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
         moveDirection = PlayerCamera.instance.transform.forward * verticalMovement;
         moveDirection += PlayerCamera.instance.transform.right * horizontalMovement;
         moveDirection.y = 0;
-        
-
 
         if (_playerManager.isSprinting)
         {
-            _playerManager.characterController.Move(moveDirection * sprintingSpeed * Time.deltaTime);
+            _playerManager.characterController.Move(moveDirection * (sprintingSpeed * Time.deltaTime));
         }
         else
         {
             if(PlayerInputManager._instance.moveAmount > 0.5f)
             {
                 //MOVE AT RUNNING SPEED
-                _playerManager.characterController.Move(moveDirection * runningSpeed * Time.deltaTime);
+                _playerManager.characterController.Move(moveDirection * (runningSpeed * Time.deltaTime));
             }
 
             else if (PlayerInputManager._instance.moveAmount <= 0.5f)
             {
-                //Move at walking speed
-                _playerManager.characterController.Move(moveDirection * walkingSpeed * Time.deltaTime);
+                //MOVE AT WALKING SPEED
+                _playerManager.characterController.Move(moveDirection * (walkingSpeed * Time.deltaTime));
             }
         }
-        
     }
     private void HandleJumpingMovement()
     {
         if (_playerManager.isJumping)
         {
-            _playerManager.characterController.Move(jumpDirection * jumpForwardSpeed * Time.deltaTime);
+            _playerManager.characterController.Move(jumpDirection * (jumpForwardSpeed * Time.deltaTime));
         }
     }
 
@@ -107,11 +104,10 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
     {
         if (!_playerManager._playerLocomotionManager.isGrounded)
         {
-            Vector3 freeFallDirection;
-            freeFallDirection = PlayerCamera.instance.transform.forward * PlayerInputManager._instance.verticalInput;
+            var freeFallDirection = PlayerCamera.instance.transform.forward * PlayerInputManager._instance.verticalInput;
             freeFallDirection += PlayerCamera.instance.transform.right * PlayerInputManager._instance.horizontalInput;
             freeFallDirection.y = 0;
-            _playerManager.characterController.Move(freeFallDirection * freeFallSpeed * Time.deltaTime);
+            _playerManager.characterController.Move(freeFallDirection * (freeFallSpeed * Time.deltaTime));
         }
     }
 
@@ -127,9 +123,7 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
         {
             if (_playerManager.isSprinting || _playerManager._playerLocomotionManager.isRolling)
             {
-                
-                Vector3 targetDirection = Vector3.zero;
-                targetDirection = PlayerCamera.instance.cameraObject.transform.forward * verticalMovement;
+                var targetDirection = PlayerCamera.instance.cameraObject.transform.forward * verticalMovement;
                 targetDirection += PlayerCamera.instance.cameraObject.transform.right * horizontalMovement;
                 targetDirection.Normalize();
                 targetDirection.y = 0;
@@ -137,17 +131,16 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
                 if(targetDirection == Vector3.zero)
                     targetDirection = transform.forward;
                 
-                Quaternion targetRotation = Quaternion.LookRotation(targetDirection);
-                Quaternion finalRotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
+                var targetRotation = Quaternion.LookRotation(targetDirection);
+                var finalRotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
                 transform.rotation = finalRotation;
             }
             else
             {
                 if(_playerManager._playerCombatManager.currentTarget == null)
                     return;
-                
-                Vector3 targetDirection;
-                targetDirection = _playerManager._playerCombatManager.currentTarget.transform.position - transform.position;
+
+                var targetDirection = _playerManager._playerCombatManager.currentTarget.transform.position - transform.position;
                 targetDirection.y = 0;
                 targetDirection.Normalize();
                 
@@ -155,8 +148,8 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
                     targetDirection = transform.forward;
                 
                 
-                Quaternion targetRotation = Quaternion.LookRotation(targetDirection);
-                Quaternion finalRotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
+                var targetRotation = Quaternion.LookRotation(targetDirection);
+                var finalRotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
                 transform.rotation = finalRotation;
             }
         }
@@ -173,8 +166,8 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
                 targetRotationDirection = transform.forward;
             }
 
-            Quaternion newRotation = Quaternion.LookRotation(targetRotationDirection);
-            Quaternion targetRotation = Quaternion.Slerp(transform.rotation, newRotation, rotationSpeed * Time.deltaTime);
+            var newRotation = Quaternion.LookRotation(targetRotationDirection);
+            var targetRotation = Quaternion.Slerp(transform.rotation, newRotation, rotationSpeed * Time.deltaTime);
             transform.rotation = targetRotation;
         }
     }
@@ -222,7 +215,7 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
             rollDirection.y = 0;
             rollDirection.Normalize();
         
-            Quaternion playerRotation = Quaternion.LookRotation(rollDirection);
+            var playerRotation = Quaternion.LookRotation(rollDirection);
             _playerManager.transform.rotation = playerRotation;
             
             //perform a roll animation

@@ -7,6 +7,10 @@ public class LightAttackWeaponItemAction : WeaponItemAction
 {
     [SerializeField] private string light_Attack_01 = "Right_Light_Attack_01";
     [SerializeField] private string light_Attack_02 = "Right_Light_Attack_02";
+    [SerializeField] private string light_Attack_03 = "Right_Light_Attack_03";
+    [SerializeField] private string light_Attack_04 = "Right_Light_Attack_04";
+    [SerializeField] private string light_Attack_05 = "Right_Light_Attack_05";
+    
     public override void AttemptToPerformAction(PlayerManager playerPerformingAction, WeaponItems weaponPerformingAction)
     {
         base.AttemptToPerformAction(playerPerformingAction, weaponPerformingAction);
@@ -35,6 +39,18 @@ public class LightAttackWeaponItemAction : WeaponItemAction
             {
                 playerPerformingAction._playerAnimatorManager.PlayTargetAttackActionAnimation(AttackType.LightAttack02 ,light_Attack_02, true);
             }
+            else if (playerPerformingAction._playerCombatManager.lastAttackAnimationPerformed == light_Attack_02)
+            {
+                playerPerformingAction._playerAnimatorManager.PlayTargetAttackActionAnimation(AttackType.LightAttack03 ,light_Attack_03, true);
+            }
+            else if (playerPerformingAction._playerCombatManager.lastAttackAnimationPerformed == light_Attack_03)
+            {
+                playerPerformingAction._playerAnimatorManager.PlayTargetAttackActionAnimation(AttackType.LightAttack04 ,light_Attack_04, true);
+            }
+            // else if (playerPerformingAction._playerCombatManager.lastAttackAnimationPerformed == light_Attack_04)
+            // {
+            //     playerPerformingAction._playerAnimatorManager.PlayTargetAttackActionAnimation(AttackType.LightAttack05 ,light_Attack_05, true);
+            // }
             else
             {
                 playerPerformingAction._playerAnimatorManager.PlayTargetAttackActionAnimation(AttackType.LightAttack01 ,light_Attack_01, true);

@@ -26,6 +26,10 @@ public class WeaponManager : MonoBehaviour
         
         meleeWeaponDamageCollider.light_Attack_01_Modifier = weapon.light_Attack_01_Modifier;
         meleeWeaponDamageCollider.light_Attack_02_Modifier = weapon.light_Attack_02_Modifier;
+        meleeWeaponDamageCollider.light_Attack_03_Modifier = weapon.light_Attack_03_Modifier;
+        meleeWeaponDamageCollider.light_Attack_04_Modifier = weapon.light_Attack_04_Modifier;
+        meleeWeaponDamageCollider.light_Attack_05_Modifier = weapon.light_Attack_05_Modifier;
+        
         meleeWeaponDamageCollider.heavy_Attack_01_Modifier = weapon.heavy_Attack_01_Modifier;
 
     }

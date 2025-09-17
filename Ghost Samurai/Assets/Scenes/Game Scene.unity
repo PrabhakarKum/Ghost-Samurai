@@ -1007,7 +1007,7 @@ GameObject:
   - component: {fileID: 336772526}
   - component: {fileID: 336772525}
   - component: {fileID: 336772524}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1115,7 +1115,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &383878316
 Transform:
   m_ObjectHideFlags: 0
@@ -3462,6 +3462,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: AI_Spawner
       objectReference: {fileID: 0}
+    - target: {fileID: 916787832378586081, guid: 188db52ee3d7e8e479c969c397e69147, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2387830329345006430, guid: 188db52ee3d7e8e479c969c397e69147, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -3529,7 +3533,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5794254271881175450, guid: 2bd13ca1c8b47e747bf3dab974f8dddd, type: 3}
       propertyPath: _applyRootMotion
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5794254271881175450, guid: 2bd13ca1c8b47e747bf3dab974f8dddd, type: 3}
       propertyPath: hit_Forward_Medium_01
@@ -3793,8 +3797,16 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 6953934454803439452}
     - target: {fileID: 3117820277595361553, guid: 170778579711da241be51649f365290f, type: 3}
+      propertyPath: input_Que_Is_Active
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3117820277595361553, guid: 170778579711da241be51649f365290f, type: 3}
       propertyPath: heavyAttackHoldThreshold
       value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 3926756202695129291, guid: 170778579711da241be51649f365290f, type: 3}
+      propertyPath: m_DefaultActionMap
+      value: 23912bc0-3986-42cb-b4ab-0942d5a56a30
       objectReference: {fileID: 0}
     - target: {fileID: 7782408093999292910, guid: 170778579711da241be51649f365290f, type: 3}
       propertyPath: m_Name
