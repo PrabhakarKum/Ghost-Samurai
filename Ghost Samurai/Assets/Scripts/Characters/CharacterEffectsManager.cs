@@ -17,7 +17,7 @@ public class CharacterEffectsManager : MonoBehaviour
         _characterManager = GetComponent<CharacterManager>();
     }
 
-    public virtual void ProcessInstantEffect(InstantCharacterEffect effect)
+    public void ProcessInstantEffect(InstantCharacterEffect effect)
     {
         effect.ProcessEffect(_characterManager);
     }
